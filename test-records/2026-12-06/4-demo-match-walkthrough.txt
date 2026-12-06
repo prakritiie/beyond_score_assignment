@@ -1,0 +1,41 @@
+pass 375px  1-home: no sideways scroll
+pass 375px  setup screen reveals nothing
+pass 375px  no way into the match while sealed
+pass 375px  2-catchup: no sideways scroll
+pass 375px  recap shows the score at the cutoff
+pass 375px  recap has nothing after the cutoff
+pass 375px  3-recap: no sideways scroll
+pass 375px  locked match centre has nothing after the cutoff
+pass 375px  4-locked-match: no sideways scroll
+pass 375px  locked story has nothing after the cutoff
+pass 375px  live match shows what changed
+pass 375px  5-match: no sideways scroll
+pass 375px  evidence shows another reading
+pass 375px  6-evidence: no sideways scroll
+pass 375px  scrubbing to 38' goes quiet
+pass 375px  7-quiet: no sideways scroll
+pass 375px  full-time story has chapters
+pass 375px  8-story: no sideways scroll
+pass 375px  9-follow: no sideways scroll
+pass 375px  no console errors 
+pass 1366px  1-home: no sideways scroll
+pass 1366px  setup screen reveals nothing
+pass 1366px  no way into the match while sealed
+pass 1366px  2-catchup: no sideways scroll
+pass 1366px  recap shows the score at the cutoff
+pass 1366px  recap has nothing after the cutoff
+pass 1366px  3-recap: no sideways scroll
+pass 1366px  locked match centre has nothing after the cutoff
+pass 1366px  4-locked-match: no sideways scroll
+pass 1366px  locked story has nothing after the cutoff
+pass 1366px  live match shows what changed
+pass 1366px  5-match: no sideways scroll
+pass 1366px  evidence shows another reading
+pass 1366px  6-evidence: no sideways scroll
+pass 1366px  scrubbing to 38' goes quiet
+pass 1366px  7-quiet: no sideways scroll
+pass 1366px  full-time story has chapters
+pass 1366px  8-story: no sideways scroll
+pass 1366px  9-follow: no sideways scroll
+pass 1366px  no console errors 
+All checks passed

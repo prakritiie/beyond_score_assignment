@@ -1,0 +1,11 @@
+pass 375px  a goal is marked as backed by the scoreboard
+pass 375px  What changed gives a result
+pass 375px  jumps to the moment (video at 209s)
+pass 375px  no sideways scroll
+pass 375px  no console errors 
+pass 1366px  a goal is marked as backed by the scoreboard
+pass 1366px  What changed gives a result
+pass 1366px  jumps to the moment (video at 209s)
+pass 1366px  no sideways scroll
+pass 1366px  no console errors 
+All checks passed

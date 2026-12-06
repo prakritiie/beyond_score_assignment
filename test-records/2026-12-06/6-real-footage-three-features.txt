@@ -1,0 +1,31 @@
+pass 375px  an analysed match is stored
+pass 375px  the server sends nothing after the cutoff
+pass 375px  match tab: a goal is backed by the scoreboard
+pass 375px  story: team story with stats and timeline
+pass 375px  story: the goal carries its evidence
+pass 375px  story: a shirt number is never turned into a name
+pass 375px  recap: stops at 3:00
+pass 375px  recap: the later goal and score are nowhere on the page
+pass 375px  recap: shows the score as it stood
+pass 375px  match tab under lock: the later goal is not listed
+pass 375px  video cannot be moved past the cutoff (at 180s)
+pass 375px  revealing shows the later goal
+pass 375px  no sideways scroll
+pass 375px  no console errors 
+pass 1366px  an analysed match is stored
+pass 1366px  the server sends nothing after the cutoff
+pass 1366px  match tab: a goal is backed by the scoreboard
+pass 1366px  story: team story with stats and timeline
+pass 1366px  story: the goal carries its evidence
+pass 1366px  story: a shirt number is never turned into a name
+pass 1366px  recap: stops at 3:00
+pass 1366px  recap: the later goal and score are nowhere on the page
+pass 1366px  recap: shows the score as it stood
+pass 1366px  match tab under lock: the later goal is not listed
+pass 1366px  video cannot be moved past the cutoff (at 180s)
+pass 1366px  revealing shows the later goal
+pass 1366px  no sideways scroll
+pass 1366px  no console errors 
+pass narration (short, ai): Paulista University and the University of Ottawa are tied at 0-0 up to the 3:00 mark. Paulista University has recorded 0 shots while the University of Ottawa has 1 shot.
+pass narration (full, ai): Paulista University and the University of Ottawa are currently tied at 0-0 up to the 3:00 mark. The on-screen scoreboard shows the scoreless draw, with Paulista University recording zero shots and the University of Ottawa recording one shot. There have been no goals, cards, or substitutions seen in the match so far. A shot by the University of Ottawa occurred at the 2:57 mark. Footage analysis covers up to 3:00 of the match.
+All checks passed

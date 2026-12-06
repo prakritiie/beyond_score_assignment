@@ -1,0 +1,37 @@
+
+> dream11@0.1.0 test
+> node --test scripts/engine.test.mjs scripts/analysis.test.mjs
+
+(node:31296) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/dream11/src/lib/real/analysis.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\dream11\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ replies are validated against their window (34.6994ms)
+✔ goals are checked against the on-screen score (3.059ms)
+✔ a score change with no goal seen is still reported, honestly (0.7324ms)
+✔ the user's review wins (0.7681ms)
+✔ nothing from a window ending after the cutoff gets through (0.6319ms)
+✔ what changed needs enough footage and two signals (1.8969ms)
+✔ a jumping match clock marks the footage as edited (0.6472ms)
+✔ the gate removes everything after the cutoff before anything is built (1.8873ms)
+✔ a catch-up built at a cutoff contains nothing from later footage (4.842ms)
+✔ a player story uses only events where the shirt was read, and never names anyone (1.3697ms)
+(node:11024) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/dream11/src/lib/engine.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\dream11\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ score follows the cutoff (2.911ms)
+✔ stays quiet when there is nothing fair to report (5.1669ms)
+✔ finds the second-half shift on the Falcons left (9.74ms)
+✔ nothing after the cutoff can influence any output (63.2391ms)
+✔ a substitute is not listed before coming on (0.5477ms)
+✔ player story matches the events (1.3726ms)
+✔ AI wording is rejected when it adds facts or states a guess as fact (4.2886ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 997.9405
