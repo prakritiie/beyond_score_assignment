@@ -1,17 +1,42 @@
 # BeyondScore
 
-*There's more to every match.*
+**There's more to every match.** BeyondScore is a football match-intelligence app: it explains what changed in a match, tells each fan's own story of it, and catches late joiners up without spoilers.
+It works on a built-in demo match and on real match footage that you upload.
 
-A concept app built around one question: **what changed in this match, why does it matter, and what should I watch next?** It has a simulated demo match and a way to analyse your own footage.
+## Demo
 
-## What it does
+![BeyondScore demo: home, follow, match, My story, Catch me up and the spoiler lock](docs/demo.gif)
 
-- **What changed:** compares two phases of the match and reports a change only when at least 3 of 5 signals agree. Shows the evidence, a labelled interpretation and other possible readings.
-- **My story:** follows one player through shots, chances made, cards and how deep they play. At full time it adds the match in four chapters.
-- **Catch me up:** a recap up to a minute you choose, in three lengths. The spoiler lock then applies to the whole app until you reveal the live match.
-- **Momentum timeline:** drag or replay the match and every screen follows.
+*A 33-second overview of the demo match, sped up. Home, follow a player, What Changed and the replay, My story, then Catch me up with the spoiler lock.*
 
-## Run it
+## What fan problem are you solving?
+
+The score tells a fan what happened, not why.
+
+- **Fans miss the turning point.** A team starts to dominate and nothing on a scoreboard says when or why.
+- **Fans follow people, not just teams.** Someone watching for one player gets a generic match report.
+- **Fans who join late get spoiled.** Catching up usually means seeing the score or a headline first.
+
+## How does your solution help?
+
+Three features share one match and one set of events:
+
+- **What Changed?** Compares two phases of a match and reports a change only when enough independent signals agree. It shows what was seen, an interpretation labelled as one, and the evidence. If the data is thin it says "No change to report" and shows what it measured.
+- **Personal Match Story.** A chronological story for a team, or for a shirt number the AI could read, with stats and timestamps. It never invents a player's name or an event.
+- **Spoiler-Free Catch-up.** A 30-second, 2-minute or detailed recap up to a minute the fan chooses. The cutoff is enforced on the server, so footage after it is never sent to the browser or to the AI model.
+
+Every event is labelled as an AI observation, backed by the on-screen scoreboard, or checked by you, and any event can be played back from its timestamp.
+
+## Which AI tools did you use?
+
+- **Google Gemini, in the app:**
+  - `gemini-3.6-flash` watches uploaded footage one minute at a time. It reads the scoreboard, logs events and notes where play is happening.
+  - `gemini-3.5-flash-lite` words the stories and recaps from facts that plain code has already worked out. A checker rejects wording that adds numbers, names or guesses stated as fact, and the app falls back to written text.
+- **Claude Code, to build it:** the app was developed with Claude Code (Anthropic) as the coding assistant.
+
+No object tracking or football data API is used, so there are no player positions, possession figures or formations.
+
+## How to run the app
 
 Needs Node 22.18 or newer.
 
@@ -20,52 +45,22 @@ npm install
 npm run dev
 ```
 
-AI wording is optional. Copy `.env.local.example` to `.env.local` and add a free Google AI Studio key. Without one, the app shows its own written text.
+Open http://localhost:3000. The demo match works without any key.
+
+For AI wording and for analysing your own footage, copy `.env.local.example` to `.env.local` and add a free Google AI Studio key:
+
+```
+GEMINI_API_KEY=your-key
+```
+
+To analyse footage, choose **Analyse your own footage** on the home page and upload an MP4, WebM or MOV of up to 25 minutes. The video is stored on your computer in `data/` and sent to Gemini, so use only footage you are allowed to use. This part needs a long-running Node server, so it does not work on serverless hosting such as Vercel; the demo match does.
+
+Tests:
 
 ```bash
-npm test                          # engine, spoiler lock and AI checks
-node scripts/flow-test.mjs        # browser walk-through in Edge, with the app running
-node scripts/make-match.mjs       # regenerate the match feed
+npm test                          # unit tests, including the spoiler gate
+node scripts/flow-test.mjs        # demo match walk-through in Edge, with the app running
+node scripts/real-flow-test.mjs   # all three features on one analysed video
 ```
 
-## Real footage
-
-"Analyse your own footage" on the homepage takes an MP4, WebM or MOV up to 25 minutes. It needs the Gemini key.
-
-```
-upload → stored in data/ → Gemini watches one minute at a time → validation → events, score check, phase comparison → UI
-```
-
-- Each request carries only that minute's slice of video, so nothing logged for a minute can come from later footage.
-- `src/lib/real/analysis.ts` validates replies, drops replays, checks goals against the on-screen score and compares phases.
-- `src/lib/real/server.ts` stores videos and runs the job. It needs one long-running Node server; it will not work on serverless hosting.
-- Events are AI observations until the scoreboard backs them or you confirm them. You can remove wrong ones.
-- No frame extraction tools or object tracking are used, so there are no player positions, distances, possession figures or formations.
-- Player identity is not established from video. A shirt number the model reads is shown as unverified.
-- My story and Catch me up still use the simulated match.
-
-Free-tier limits are per project and day; check yours in Google AI Studio. Each minute of footage is at least one request.
-
-## How the demo match works
-
-```
-simulated event feed → engine (plain code) → written text → optional Gemini rewording → checks → UI
-```
-
-- `src/lib/engine.ts` computes every number, headline and recap. It has no AI in it.
-- `src/app/api/narrate` works out the facts on the server from events up to the requested minute, so the model never receives later ones.
-- `src/lib/guard.ts` rejects AI text with new numbers, unfamiliar names, or an interpretation stated as fact.
-
-## Limits
-
-- The data is invented, and the second-half shift was designed into it. The engine's thresholds are untested on real matches.
-- "Average position" means where a player's passes and shots happened. It is not tracking data, so off-ball movement is not described.
-- Share of passes stands in for possession.
-- The spoiler lock controls what is shown and what the AI sees. The whole feed is still in the browser bundle; a real product would send only permitted events from the server.
-- The AI checks catch common mistakes, not every false statement.
-- One sport, no accounts, no live data. Choices in the demo are not saved between visits.
-- No user testing yet.
-
-### One video, three features
-
-After a video is analysed, the same stored result feeds **Match**, **My story** and **Catch me up**. A spoiler lock is enforced on the server: `GET /api/matches/<id>?upTo=<seconds>` and the narration route drop every minute that ends after the cutoff before anything is built or sent to the model. Check it with `node scripts/real-flow-test.mjs` while the app runs.
+A recorded run, with notes on every page, is in `test-records/`.

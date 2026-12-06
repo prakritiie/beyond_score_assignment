@@ -67,3 +67,6 @@ __pycache__/
 .vscode/
 .idea/
 Thumbs.db
+
+# user-flow video recipe: script, notes and recordings stay local
+/user-flow-video
