@@ -60,6 +60,8 @@ next-env.d.ts
 *.webm
 *.mov
 *.mkv
+# except the walkthrough video shown in the README
+!/docs/walkthrough.mp4
 
 # Python and editor leftovers
 __pycache__/

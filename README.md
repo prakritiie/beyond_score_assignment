@@ -9,6 +9,12 @@ It works on a built-in demo match and on real match footage that you upload.
 
 *A 33-second overview of the demo match, sped up. Home, follow a player, What Changed and the replay, My story, then Catch me up with the spoiler lock.*
 
+### Full walkthrough video
+
+[![Watch the 2-minute walkthrough](docs/thumbnail.png)](docs/walkthrough.mp4)
+
+*Click the image to watch the walkthrough (2 min 9 s, with captions): home, following a team and a player, What Changed with its evidence, the replay, My story, Catch me up and the spoiler lock, then revealing the live match.*
+
 ## What fan problem are you solving?
 
 The score tells a fan what happened, not why.
