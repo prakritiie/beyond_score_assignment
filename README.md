@@ -11,9 +11,12 @@ It works on a built-in demo match and on real match footage that you upload.
 
 ### Full walkthrough video
 
-[![Watch the 2-minute walkthrough](docs/thumbnail.png)](docs/walkthrough.mp4)
+<video src="https://github.com/prakritiie/beyond_score_assignment/raw/main/docs/walkthrough.mp4" poster="https://github.com/prakritiie/beyond_score_assignment/raw/main/docs/thumbnail.png" controls muted playsinline width="100%">
+  Your browser cannot play this video. <a href="docs/walkthrough.mp4">Open the walkthrough video</a>.
+</video>
 
-*Click the image to watch the walkthrough (2 min 9 s, with captions): home, following a team and a player, What Changed with its evidence, the replay, My story, Catch me up and the spoiler lock, then revealing the live match.*
+
+*Walkthrough with captions (2 min 9 s), or [open the file directly](docs/walkthrough.mp4): home, following a team and a player, What Changed with its evidence, the replay, My story, Catch me up and the spoiler lock, then revealing the live match.*
 
 ## What fan problem are you solving?
 
